@@ -1,0 +1,9 @@
+HOW TO PREVIEW THIS WEBSITE LOCALLY
+
+1. Extract ALL contents of this ZIP into ONE folder. Do not open index.html from inside the ZIP archive.
+2. In VS Code choose File > Open Folder, and select that extracted folder.
+3. Confirm index.html, about.html, experience.html, projects.html, contact.html and the three project-*.html files are together in the folder root.
+4. Right click index.html in the file explorer and choose Reveal in File Manager; then open it with Chrome. All page links will navigate as ordinary HTML files.
+5. Alternatively, use the VS Code Live Server extension (Open with Live Server) to open the whole site. VS Code Live Preview can behave differently with multi-page navigation.
+
+NOTE: For GitHub Pages, upload these extracted files and directories (not the ZIP itself) to the root of your mftzeh.github.io repository. Existing assets from your uploaded assets.zip are included here.
