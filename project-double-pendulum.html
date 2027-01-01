@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Meysam Fathizadeh — mechanical engineering, robotics, control systems and research projects.">
+  <title>Double-Pendulum Energy Harvester | Meysam Fathizadeh</title>
+  <link rel="stylesheet" href="assets/style.css">
+  <script src="assets/script.js" defer></script>
+</head>
+<body>
+<header class="nav">
+  <div class="nav-inner">
+    <a href="index.html" class="brand">Meysam Fathizadeh<span>.</span></a>
+    <nav class="links" id="navLinks" aria-label="Main navigation">
+      <a href="about.html">About</a>
+      <a href="experience.html">Experience</a>
+      <a href="projects.html" aria-current="page">Projects</a>
+      <!-- <a href="projects.html">Live Demos</a> -->
+      <a href="contact.html">Contact</a>
+    </nav>
+    <div style="display:flex;align-items:center;gap:14px;">
+      <a href="contact.html" class="nav-cta">Get in touch</a>
+      <button type="button" class="menu-btn" id="menuBtn" aria-label="Toggle menu" aria-expanded="false" aria-controls="navLinks"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+<main id="top">
+<section class="project-detail" id="project-double-pendulum"><div class="wrap">
+  <a class="project-back" href="projects.html">← Back to all projects</a>
+  <div class="eyebrow">Energy Harvesting · Optimal Control</div>
+  <h2>Double-Pendulum Energy Harvester</h2>
+  <p>Modeling, optimal control, statistical analysis, and experimental validation of a base-excited electromechanical energy harvester.</p>
+
+  <h3>Overview</h3>
+  <p>This project studies a double-pendulum system with two electrically 
+    actuated joints mounted on an oscillating base. The objective is to 
+    improve electrical energy harvesting under periodic excitation.</p>
+
+  <h3>My Work</h3>
+  <p>I developed coupled mechanical and electrical models, formulated optimal control problems, implemented numerical optimization methods, compared harvesting controllers, and investigated experimental performance.</p>
+
+  <h3>Technical Approach</h3>
+  <p>The optimization uses a thermodynamics-inspired objective
+     function derived from generalized entropy generation and lost 
+     useful work. I compared direct harvested-energy maximization (DIRH), 
+     lost-work minimization (LWM), and a simplified velocity-feedback controller
+      (LWM-VF). The analysis includes periodic solutions, numerical trajectory optimization,
+       and the influence of actuator parameters on harvested energy. 
+       The velocity feedback fixed-gain LWM-VF is especially suitable for practical implementation because it does not require advance knowledge of the external excitation or the full mechanical dynamics.</p>
+
+  <h3>Monte Carlo Results</h3>
+  <p class="harvesting-results">To evaluate performance beyond a single base motion, I analyzed <strong>1,000 randomly generated periodic base excitations</strong> constructed from two Fourier harmonics. The fundamental angular frequency was sampled from 1 to 12 rad/s, with peak base displacement between 0.02 and 0.10 m. The three control strategies were compared under the same dynamics and constraints.</p>
+
+  <div class="harvesting-key-result" aria-label="Representative harvesting results">
+    <div class="harvesting-metric"><strong>0.1689 J/cycle</strong><span>Expected harvested energy, direct optimization (DIRH), at α = 0.2838 N·m/A</span></div>
+    <div class="harvesting-metric"><strong>0.1425 J/cycle</strong><span>Expected harvested energy, velocity feedback (LWM-VF), approximately 15.6% lower</span></div>
+  </div>
+
+  <p class="harvesting-results">The distributions below compare DIRH, LWM, and LWM-VF for two actuator parameter values. The relative performance changes with the back-EMF-related coefficient: at α = 0.0735 N·m/A, the reported LWM-VF controller achieves higher expected harvested energy than LWM. This illustrates why the choice of controller depends on the physical actuator parameters.</p>
+
+  <figure class="harvesting-figure">
+    <img src="assets/images/MontecarloHarvest.png" alt="Probability distributions of harvested energy per cycle for DIRH, LWM, and LWM-VF at alpha 0.2838 N·m/A" loading="lazy" onload="this.nextElementSibling.style.display='none'" onerror="this.style.display='none'">
+    <!-- <div class="harvesting-image-missing">Add your original Monte Carlo probability figure here.<code>assets/images/MontecarloHarvest.png</code></div> -->
+    <figcaption><strong>Figure 1.</strong> Harvested-energy probability distributions from 1,000 periodic base excitations for DIRH, LWM, and LWM-VF at α = 0.2838 N·m/A (LWM comparison: γ = 1).</figcaption>
+  </figure>
+
+  <figure class="harvesting-figure">
+    <img src="assets/images/MontecarloHarvestalpha735.png" alt="Probability distributions of harvested energy per cycle for DIRH, LWM, and LWM-VF at alpha 0.0735 N·m/A" loading="lazy" onload="this.nextElementSibling.style.display='none'" onerror="this.style.display='none'">
+    <!-- <div class="harvesting-image-missing">Add your experimental-parameter Monte Carlo probability figure here.<code>assets/images/MontecarloHarvestalpha735.png</code></div> -->
+    <figcaption><strong>Figure 2.</strong> Harvested-energy probability distributions for DIRH, LWM, and LWM-VF at α = 0.0735 N·m/A, the actuator parameter value used in the experimental configuration (LWM comparison: γ = 1).</figcaption>
+  </figure>
+
+  <h3>Experimental Setup</h3>
+  <p>The experimental apparatus includes a double pendulum with two links, two motor–gearbox actuators, position sensors, and two KEPCO bipolar DC power supplies for current control. The pendulum base is attached to a translating slider. A sliding-mode controller regulates the slider to track the prescribed base excitation despite disturbances.</p>
+
+  <figure class="harvesting-figure">
+    <img src="assets/images/setup.png" alt="Photograph of the double-pendulum energy harvesting apparatus mounted on a controlled slider" loading="lazy" onload="this.nextElementSibling.style.display='none'" onerror="this.style.display='none'">
+    <!-- <div class="harvesting-image-missing">Add the experimental apparatus photograph from your paper here.<code>assets/images/setup.png</code></div> -->
+    <figcaption><strong>Figure 3.</strong> Experimental double-pendulum energy 
+      harvester mounted on a controlled slider. The sliding-mode-controlled 
+      base follows the prescribed excitation.
+    </figcaption>
+  </figure>
+
+  <p>Link masses, lengths, and centers of mass were measured, and friction parameters were identified using periodic base excitation. The joint actuators use Midwest Motion Products D22-376F-24V GRAK52-005 motor–gearbox units, with gear ratio N = 5.18. For the reported experimental configuration, α₁ = α₂ = 0.0735 N·m/A.</p>
+
+  <h3>Experimental Validation</h3>
+  <p>The fixed-gain velocity-feedback controller (LWM-VF, γ = 0) was evaluated under four sinusoidal base excitations. The measured harvested energy per cycle agreed with simulations to within <strong>6% relative error</strong> for all four cases.</p>
+
+  <div class="harvesting-table-scroll">
+    <table class="harvesting-table">
+      <thead><tr><th>Amplitude (m)</th><th>Frequency (rad/s)</th><th>Experiment (J/cycle)</th><th>Simulation (J/cycle)</th><th>Absolute error</th></tr></thead>
+      <tbody>
+        <tr><td>0.061901</td><td>4.999992</td><td>0.049811</td><td>0.046827</td><td>5.99%</td></tr>
+        <tr><td>0.038335</td><td>7.998806</td><td>0.017928</td><td>0.018994</td><td>5.94%</td></tr>
+        <tr><td>0.031617</td><td>9.999497</td><td>0.232233</td><td>0.226505</td><td>2.47%</td></tr>
+        <tr><td>0.050754</td><td>7.998889</td><td>0.036132</td><td>0.036174</td><td>0.12%</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="media-note">Experimental and simulated harvested energy per cycle for four sinusoidal base excitations. Error magnitudes are shown as absolute percentages.</p>
+
+  <h3>Video Demonstration</h3>
+  <div class="project-video"><video controls playsinline preload="none" aria-label="Video demonstration of Double-Pendulum Energy Harvester">
+    <source src="assets/videos/double-pendulum.mp4" type="video/mp4">
+    Your browser does not support MP4 video playback.
+  </video></div>
+  <!-- <p class="media-note">For video playback, add <code>assets/videos/double-pendulum.mp4</code> to your website folder.</p> -->
+
+  <h3>Tools and Methods</h3>
+  <div class="chip-row"><span class="chip">MATLAB</span><span class="chip">Numerical Optimization</span><span class="chip">Thermodynamics-Based Control</span><span class="chip">Nonlinear Dynamics</span><span class="chip">Data Acquisition</span><span class="chip">Experimental Validation</span></div>
+
+  <h3>Related Publications</h3>
+  <ol class="harvesting-publications">
+    <li><a href="https://www.mdpi.com/1099-4300/27/6/612" target="_blank" rel="noopener noreferrer">Entropy Generation Optimization in Multidomain Systems: A Generalized Gouy–Stodola Theorem and Optimal Control</a><br><span class="media-note">H. Richter, M. Fathizadeh, and T. Kaptain · Entropy, 2025.</span></li>
+    <li><a href="https://ieeexplore.ieee.org/abstract/document/11107573" target="_blank" rel="noopener noreferrer">Thermodynamics-Inspired Trajectory Optimization of a Planar Robotic Arm</a><br><span class="media-note">M. Fathizadeh and H. Richter · American Control Conference, 2025 · Related thermodynamics-based optimization methodology.</span></li>
+    <li><a href="https://www.mdpi.com/1099-4300/28/5/489" target="_blank" rel="noopener noreferrer">Minimum-Entropy Optimal Control of Electromechanical Linkages for Energy Harvesting</a><br><span class="media-note">M. Fathizadeh and H. Richter · Entropy, 2026.</span></li>
+  </ol>
+  <p style="margin-top:28px"><a class="project-back" href="projects.html">← Back to all projects</a></p>
+</div></section>
+</main>
+<footer><div class="wrap footer-inner"><span>© <span id="year">2026</span> Meysam Fathizadeh · Cleveland, Ohio</span><span>Robotics · Control · Engineering</span></div></footer>
+</body>
+</html>
